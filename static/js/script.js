@@ -6,16 +6,16 @@ const icon = searchWrapper.querySelector(".icon");
 let linkTag = searchWrapper.querySelector("a");
 let webLink;
 
-var suggestions=[]
+var suggestions = []
 let mot = ""
-for(var i=0; i<bj.length;i++){ 
-    if (bj[i] ===" " || bj[i]=== "["|| bj[i]==="]"){
+for (var i = 0; i < bj.length; i++) {
+    if (bj[i] === " " || bj[i] === "[" || bj[i] === "]") {
         suggestions.push(mot)
-        mot=""
-    }else if(bj[i]==="/"){
-        mot=mot+" "
-    }else{
-        mot = mot+ bj[i]
+        mot = ""
+    } else if (bj[i] === "/") {
+        mot = mot + " "
+    } else {
+        mot = mot + bj[i]
     }
 }
 
@@ -23,20 +23,20 @@ console.log(suggestions)
 
 
 // if user press any key and release
-inputBox.onkeyup = (e)=>{
+inputBox.onkeyup = (e) => {
     let userData = e.target.value; //user enetered data
     let emptyArray = [];
-    if(userData){
-        icon.onclick = ()=>{
+    if (userData) {
+        icon.onclick = () => {
             webLink = `https://www.google.com/search?q=${userData}`;
             linkTag.setAttribute("href", webLink);
             linkTag.click();
         }
-        emptyArray = suggestions.filter((data)=>{
+        emptyArray = suggestions.filter((data) => {
             //filtering array value and user characters to lowercase and return only those words which are start with user enetered chars
             return data.toLocaleLowerCase().startsWith(userData.toLocaleLowerCase());
         });
-        emptyArray = emptyArray.map((data)=>{
+        emptyArray = emptyArray.map((data) => {
             // passing return data inside li tag
             return data = `<li>${data}</li>`;
         });
@@ -47,15 +47,15 @@ inputBox.onkeyup = (e)=>{
             //adding onclick attribute in all li tag
             allList[i].setAttribute("onclick", "select(this)");
         }
-    }else{
+    } else {
         searchWrapper.classList.remove("active"); //hide autocomplete box
     }
 }
 
-function select(element){
+function select(element) {
     let selectData = element.textContent;
     inputBox.value = selectData;
-    icon.onclick = ()=>{
+    icon.onclick = () => {
         webLink = `https://www.google.com/search?q=${selectData}`;
         linkTag.setAttribute("href", webLink);
         linkTag.click();
@@ -63,13 +63,15 @@ function select(element){
     searchWrapper.classList.remove("active");
 }
 
-function showSuggestions(list){
+function showSuggestions(list) {
     let listData;
-    if(!list.length){
+    if (!list.length) {
         userValue = inputBox.value;
         listData = `<li>${userValue}</li>`;
-    }else{
-    listData = list.join('');
+    } else {
+        listData = list.join('');
     }
     suggBox.innerHTML = listData;
 }
+
+
