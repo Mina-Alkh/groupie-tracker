@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mena Tunes</title>
+    <link rel="stylesheet" href="style.css">
+
+<script>
+function openModal(albumImage, members, creationDate, firstAlbum, concerts) {
+    var modal = document.getElementById("myModal");
+    var modalImage = document.getElementById("modalImage");
+    var modalMembers = document.getElementById("modalMembers");
+    var modalInfo = document.getElementById("modalInfo");
+
+    modalImage.src = albumImage;
+    modal.style.display = "block";
+    modalMembers.innerHTML = "Members: " + members;
+
+    var concertsObj = {};
+    var keyValuePairs = concerts.substring(4, concerts.length - 1).split(" ");
+    for (var i = 0; i < keyValuePairs.length; i++) {
+        var pair = keyValuePairs[i].split(":");
+        var key = pair[0];
+        var value = ""
+        if (pair[1] !== undefined) {
+            var value = pair[1];
+        }
+        concertsObj[key] = value;
+    }
+    
+    var concertsString = "Concerts: ";
+    for (var key in concertsObj) {
+        if (concertsObj.hasOwnProperty(key)) {
+            if (concertsObj[key]!== "") {
+            concertsString += "<p>" + key + ": " + concertsObj[key] + "</p>";
+            } else {
+                concertsString += "<p>" + key + "</p>";
+            }
+        }
+    }
+    
+    modalInfo.innerHTML = "Creation Date: " + creationDate + "<br>First Album: " + firstAlbum + "<br>" + concertsString;
+}
+
+function closeModal() {
+    var modal = document.getElementById("myModal");
+    modal.style.display = "none";
+    var modalInfo = document.getElementById("modalInfo");
+    modalInfo.innerHTML = "";
+    }
+
+</script>
+
+
+</head>
+<body>
+<div class="general">
+    <div class="back">
+        <h1>Mena Tunes</h1>
+    </div>
+
+    <div class="im">
+        {{range .}}
+        <div class="card">
+            {{if eq .Name "Mamonas Assassinas"}}
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/LYNFTIoFGbAEMZyBjtJJqA/1200x675mf.jpg"
+                 onclick="openModal('{{.Image}}', '{{range .Members}}{{.}}<br>{{end}}', '{{.CreationDate}}', '{{.FirstAlbum}}', '{{.Concerts}}')">
+            <h2>Mamonas Assassinas</h2>
+            {{else}}
+            <img src="{{.Image}}" alt="{{.Name}}"
+            onclick="openModal('{{.Image}}', '{{range .Members}}{{.}}<br>{{end}}', '{{.CreationDate}}','{{.FirstAlbum}}', '{{.Concerts}}')">
+            <h2>{{.Name}}</h2>
+            {{end}}
+        </div>
+        {{end}}
+    </div>
+
+    <div id="myModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img id="modalImage" class="modal-image">
+        <h1 id="modalMembers" class="modal-members"></h1>
+        <div id="modalInfo" class="modal-info"></div>
+    </div>
+
+</div>
+</body>
+</html>
