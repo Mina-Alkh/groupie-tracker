@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+}
+
+.back {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back h1 {
+    font-size: 400%;
+    font-family: 'Pacifico', cursive;
+    color: #ffffff;
+    text-shadow: 0 0 10px #00faff, 0 0 20px #00faff, 0 0 30px #00faff; 
+}
+
+.im {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #000;
+    margin: 10px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgb(37, 70, 100); 
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 0 0 10px #00faff, 0 0 20px #00faff, 0 0 30px #00faff;
+}
+
+h2 {
+    color: #ffffff;
+    text-align: center;
+     font-family: 'Pacifico', cursive;
+    font-size: 19px;
+    border-radius: 30px;
+    text-shadow: 0 0 10px #00faff, 0 0 20px #00faff, 0 0 30px #00faff; 
+}
+
+img {
+    width: 250px;
+    max-width: 240px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: #bbb;
+    text-decoration: none;
+}
+
+.modal-members {
+    color: #fff;
+    font-size: 17px;
+    text-align: center;
+    margin-top: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.modal-info {
+    color: #fff;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.modal-image {
+    width: 250px;
+    max-width: 70%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+    margin-top: 25px;
+}
+
+.general.dark-mode {
+    background-color: #000;
+    color: #fff;
+}
+
+.back.dark-mode {
+    background-color: #fbc531;
+}
+
+.back.dark-mode h1 {
+    color: #113946;
+    text-shadow: 7px 7px 0px #fbc531, 15px 15px 0px #a37c13;
+}
+
+.card.dark-mode {
+    background-color: #1c1c1c;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.card.dark-mode:hover {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+h2.dark-mode {
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.modal.dark-mode {
+    background-color: rgba(0, 0, 0, 0.9);
+}
